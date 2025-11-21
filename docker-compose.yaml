@@ -1,0 +1,28 @@
+version: '3.9'
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+    networks:
+      - app-net
+  db:
+    image: mysql
+    ports:
+      - "3303:3306"
+    volumes:
+      - db_vol:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: appdb
+    networks:
+      - app-net
+volumes: 
+  db_vol: {}
+networks:
+  app-net: {}
+  
